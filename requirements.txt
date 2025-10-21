@@ -1,0 +1,8 @@
+# Advanced DevOps Requirements
+flask==2.3.3
+prometheus-client==0.17.1
+psutil==5.9.5
+requests==2.31.0
+pyyaml==6.0.1
+docker==6.1.3
+cryptography==41.0.4

@@ -1,0 +1,43 @@
+# Alerting Rules for DevOps Application
+groups:
+  - name: devops-app-alerts
+    rules:
+      - alert: HighCPUUsage
+        expr: system_cpu_percent > 80
+        for: 2m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage is {{ $value }}% for more than 2 minutes"
+          
+      - alert: HighMemoryUsage
+        expr: system_memory_percent > 90
+        for: 1m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "Critical memory usage"
+          description: "Memory usage is {{ $value }}% - immediate action required"
+          
+      - alert: ApplicationDown
+        expr: up{job="devops-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+          component: application
+        annotations:
+          summary: "DevOps application is down"
+          description: "The DevOps application has been down for more than 30 seconds"
+          
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+          component: performance
+        annotations:
+          summary: "High response time detected"
+          description: "95th percentile response time is {{ $value }}s"

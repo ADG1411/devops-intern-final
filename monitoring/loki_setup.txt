@@ -1,0 +1,6 @@
+1. Started Loki using:
+   docker run -d --name=loki -p 3100:3100 grafana/loki:2.9.0
+2. Checked Loki container:
+   docker ps
+3. Viewed logs:
+   docker logs loki

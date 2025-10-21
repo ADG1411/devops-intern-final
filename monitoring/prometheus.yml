@@ -1,0 +1,31 @@
+# Prometheus Configuration for Advanced Monitoring
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert-rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093
+
+scrape_configs:
+  # DevOps Application Metrics
+  - job_name: 'devops-app'
+    static_configs:
+      - targets: ['localhost:5000']
+    scrape_interval: 5s
+    metrics_path: '/metrics'
+    
+  # System Metrics (Node Exporter)
+  - job_name: 'node'
+    static_configs:
+      - targets: ['localhost:9100']
+      
+  # Docker Metrics
+  - job_name: 'docker'
+    static_configs:
+      - targets: ['localhost:9323']
